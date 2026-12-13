@@ -1,22 +1,18 @@
 {
-  "family": "node-app-tasks",
+  "family": "node-app-task",
   "networkMode": "awsvpc",
-  "executionRoleArn": "arn:aws:iam::550670296225:role/ecsTaskExecutionRole",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::747301448521:role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
-      "name": "node-web-app",
-      "image": "550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest",
+      "name": "node-app",
+      "image": "747301448521.dkr.ecr.ap-southeast-2.amazonaws.com/my-app2:latest",
       "essential": true,
       "portMappings": [
-        {
-          "containerPort": 8080,
-          "hostPort": 8080,
-          "protocol": "tcp"
-        }
+        { "containerPort": 8080, "protocol": "tcp" }
       ]
     }
-  ],
-  "requiresCompatibilities": ["FARGATE"],
-  "cpu": "512",
-  "memory": "1024"
+  ]
 }
